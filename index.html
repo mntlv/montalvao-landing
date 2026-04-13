@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Montalvão Studio — Automação & IA para Negócios</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap');
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+:root{
+  --ink:#0A0F1E;--slate:#1C2340;--blue:#2563EB;--mid:#3B82F6;
+  --light:#BFDBFE;--mist:#F0F4FF;--silver:#94A3B8;--white:#fff;
+  --F:'Syne',sans-serif;--B:'DM Sans',sans-serif;
+}
+
+body{background:var(--ink);color:var(--white);font-family:var(--B);overflow-x:hidden}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 40px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(10,15,30,0.9);backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(255,255,255,0.05)}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo svg{width:34px;height:34px}
+.nav-logo-text{font-family:var(--F);font-size:16px;font-weight:800;color:var(--white);letter-spacing:-0.02em}
+.nav-logo-text em{color:var(--mid);font-style:normal}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{font-size:13px;color:var(--silver);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--white)}
+.nav-cta{background:var(--blue)!important;color:var(--white)!important;padding:8px 18px;border-radius:100px;font-weight:500!important}
+@media(max-width:768px){.nav{padding:14px 20px}.nav-links{display:none}}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;text-align:center;padding:120px 24px 80px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.hero-orb{position:absolute;border-radius:50%;
+  background:radial-gradient(circle,rgba(37,99,235,.14) 0%,transparent 65%);
+  width:700px;height:700px;top:-250px;left:50%;transform:translateX(-50%)}
+.hero-grid{position:absolute;inset:0;
+  background-image:linear-gradient(rgba(37,99,235,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(37,99,235,.04) 1px,transparent 1px);
+  background-size:60px 60px;
+  -webkit-mask-image:radial-gradient(ellipse 80% 50% at 50% 0%,black,transparent);
+  mask-image:radial-gradient(ellipse 80% 50% at 50% 0%,black,transparent)}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;
+  background:rgba(37,99,235,.12);border:1px solid rgba(37,99,235,.25);
+  border-radius:100px;padding:6px 16px;font-size:12px;color:var(--mid);
+  letter-spacing:.08em;margin-bottom:32px;
+  opacity:0;animation:fu .7s ease forwards .1s}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:var(--mid);
+  animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.hero-title{font-family:var(--F);font-size:clamp(38px,7vw,76px);font-weight:800;
+  letter-spacing:-.03em;line-height:1.05;max-width:780px;
+  opacity:0;animation:fu .7s ease forwards .3s}
+.hero-title em{color:var(--mid);font-style:normal}
+.hero-sub{font-size:clamp(14px,2vw,17px);font-weight:300;color:var(--silver);
+  max-width:500px;line-height:1.75;margin-top:22px;
+  opacity:0;animation:fu .7s ease forwards .5s}
+.hero-btns{display:flex;gap:12px;margin-top:38px;flex-wrap:wrap;justify-content:center;
+  opacity:0;animation:fu .7s ease forwards .7s}
+.btn-p{background:var(--blue);color:var(--white);padding:13px 26px;
+  border-radius:100px;font-size:14px;font-weight:500;text-decoration:none;
+  transition:all .2s;display:inline-flex;align-items:center;gap:7px}
+.btn-p:hover{background:var(--mid);transform:translateY(-2px);box-shadow:0 12px 30px rgba(37,99,235,.35)}
+.btn-s{background:rgba(255,255,255,.05);color:var(--white);padding:13px 26px;
+  border-radius:100px;font-size:14px;text-decoration:none;
+  border:1px solid rgba(255,255,255,.1);transition:all .2s}
+.btn-s:hover{background:rgba(255,255,255,.1);transform:translateY(-2px)}
+.hero-stats{display:flex;gap:48px;margin-top:68px;
+  opacity:0;animation:fu .7s ease forwards .9s;flex-wrap:wrap;justify-content:center}
+.hs-num{font-family:var(--F);font-size:30px;font-weight:800;letter-spacing:-.03em}
+.hs-num em{color:var(--mid);font-style:normal}
+.hs-lbl{font-size:12px;color:var(--silver);margin-top:2px}
+@keyframes fu{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+
+/* SHARED */
+section{padding:96px 24px}
+.container{max-width:1060px;margin:0 auto}
+.sec-label{font-size:10px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--mid);margin-bottom:10px}
+.sec-title{font-family:var(--F);font-size:clamp(26px,4vw,42px);font-weight:700;letter-spacing:-.025em;line-height:1.1}
+.sec-title em{color:var(--mid);font-style:normal}
+.sec-sub{font-size:15px;font-weight:300;color:var(--silver);line-height:1.7;max-width:520px;margin-top:14px}
+
+/* SERVICES */
+#servicos{background:#070C18}
+.services-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:48px;flex-wrap:wrap}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.services-grid{grid-template-columns:1fr}}
+.svc{background:var(--slate);border:1px solid rgba(255,255,255,.06);border-radius:22px;
+  padding:32px;position:relative;overflow:hidden;transition:all .3s}
+.svc:hover{border-color:rgba(37,99,235,.3);transform:translateY(-4px);box-shadow:0 20px 48px rgba(0,0,0,.3)}
+.svc.feat{background:linear-gradient(135deg,#0D1B3E,#1C2340);border-color:rgba(37,99,235,.25);grid-column:span 3}
+@media(max-width:900px){.svc.feat{grid-column:span 1}}
+.svc-icon{width:46px;height:46px;background:rgba(37,99,235,.12);border-radius:13px;
+  display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:22px}
+.svc-tag{display:inline-block;background:rgba(37,99,235,.15);color:var(--mid);
+  font-size:9px;letter-spacing:.18em;text-transform:uppercase;
+  padding:4px 10px;border-radius:100px;margin-bottom:10px}
+.svc-title{font-family:var(--F);font-size:19px;font-weight:700;color:var(--white);letter-spacing:-.02em;margin-bottom:10px}
+.svc-desc{font-size:13px;font-weight:300;color:var(--silver);line-height:1.65}
+.svc-list{margin-top:18px;display:flex;flex-direction:column;gap:8px}
+.svc-li{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--silver)}
+.svc-li::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--mid);flex-shrink:0}
+
+/* PORTFOLIO */
+#portfolio{background:var(--ink)}
+.port-hd{text-align:center;margin-bottom:48px}
+.port-hd .sec-sub{margin:14px auto 0}
+.port-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.pc{background:var(--slate);border:1px solid rgba(255,255,255,.06);border-radius:22px;overflow:hidden;transition:all .3s}
+.pc:hover{transform:translateY(-4px);border-color:rgba(37,99,235,.25);box-shadow:0 20px 48px rgba(0,0,0,.3)}
+.pc-vis{height:170px;display:flex;align-items:center;justify-content:center;font-size:44px}
+.pv1{background:linear-gradient(135deg,#0A0F1E,#1C2340)}
+.pv2{background:linear-gradient(135deg,#0D1B3E,#1D4ED8 130%)}
+.pv3{background:linear-gradient(135deg,#111827,#1C2340)}
+.pc-body{padding:26px}
+.pc-tag{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--mid);margin-bottom:7px}
+.pc-title{font-family:var(--F);font-size:16px;font-weight:700;color:var(--white);margin-bottom:7px}
+.pc-desc{font-size:13px;font-weight:300;color:var(--silver);line-height:1.6}
+.pc-status{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:11px;color:var(--silver)}
+.sd{width:6px;height:6px;border-radius:50%}
+.sd.live{background:#22C55E;box-shadow:0 0 6px #22C55E}
+.sd.build{background:#F59E0B}
+.sd.plan{background:var(--silver)}
+
+/* SOBRE */
+#sobre{background:#070C18}
+.sobre-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+@media(max-width:768px){.sobre-grid{grid-template-columns:1fr;gap:36px}}
+.sobre-vis{background:var(--slate);border:1px solid rgba(37,99,235,.15);
+  border-radius:26px;padding:44px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.sobre-name{font-family:var(--F);font-size:21px;font-weight:800;color:var(--white);letter-spacing:-.02em;text-align:center}
+.sobre-name em{color:var(--mid);font-style:normal}
+.sobre-sub-lbl{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--silver);margin-top:-10px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:6px}
+.chip{background:rgba(37,99,235,.1);border:1px solid rgba(37,99,235,.2);color:var(--light);font-size:11px;padding:4px 11px;border-radius:100px}
+.sobre-text{font-size:14px;font-weight:300;color:var(--silver);line-height:1.75;margin-bottom:14px}
+.sobre-text strong{color:var(--white);font-weight:500}
+.valores{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:28px}
+.val{background:rgba(37,99,235,.06);border:1px solid rgba(37,99,235,.12);border-radius:13px;padding:14px}
+.val-icon{font-size:17px;margin-bottom:5px}
+.val-title{font-family:var(--F);font-size:12px;font-weight:600;color:var(--white)}
+.val-desc{font-size:11px;color:var(--silver);margin-top:2px;line-height:1.4}
+
+/* PROCESSO */
+#processo{background:var(--ink)}
+.proc-hd{text-align:center;margin-bottom:60px}
+.proc-hd .sec-sub{margin:14px auto 0}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.steps::before{content:'';position:absolute;top:27px;left:12%;right:12%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(37,99,235,.3),transparent)}
+@media(max-width:700px){.steps{grid-template-columns:1fr 1fr}.steps::before{display:none}}
+.step{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 16px}
+.step-n{width:54px;height:54px;border-radius:50%;background:var(--slate);
+  border:2px solid rgba(37,99,235,.3);display:flex;align-items:center;justify-content:center;
+  font-family:var(--F);font-size:17px;font-weight:800;color:var(--mid);
+  margin-bottom:18px;position:relative;z-index:1}
+.step-title{font-family:var(--F);font-size:14px;font-weight:700;color:var(--white);margin-bottom:7px}
+.step-desc{font-size:12px;font-weight:300;color:var(--silver);line-height:1.6}
+
+/* CONTATO */
+#contato{background:#070C18}
+.ctc-wrap{background:linear-gradient(135deg,#0D1B3E,#1C2340);
+  border:1px solid rgba(37,99,235,.2);border-radius:28px;padding:60px;text-align:center;
+  position:relative;overflow:hidden}
+.ctc-wrap::before{content:'';position:absolute;width:500px;height:500px;border-radius:50%;
+  background:radial-gradient(circle,rgba(37,99,235,.1),transparent 65%);
+  top:-180px;left:50%;transform:translateX(-50%);pointer-events:none}
+.ctc-wrap .sec-title{max-width:480px;margin:8px auto 0}
+.ctc-wrap .sec-sub{margin:14px auto 0}
+.ctc-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.ctc-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:44px}
+.ctc-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:22px;text-align:left}
+.ctc-icon{font-size:20px;margin-bottom:8px}
+.ctc-title{font-family:var(--F);font-size:12px;font-weight:600;color:var(--white);margin-bottom:3px}
+.ctc-val{font-size:12px;color:var(--silver)}
+.ctc-val a{color:var(--mid);text-decoration:none}
+
+/* FOOTER */
+footer{background:#050810;padding:36px 24px;border-top:1px solid rgba(255,255,255,.04)}
+.ft{max-width:1060px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.ft-logo{font-family:var(--F);font-size:15px;font-weight:800;color:var(--white);letter-spacing:-.02em}
+.ft-logo em{color:var(--mid);font-style:normal}
+.ft-links{display:flex;gap:20px}
+.ft-links a{font-size:12px;color:var(--silver);text-decoration:none;transition:color .2s}
+.ft-links a:hover{color:var(--white)}
+.ft-copy{font-size:11px;color:rgba(148,163,184,.4)}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease}
+.rv.on{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a class="nav-logo" href="#">
+    <svg viewBox="0 0 120 120" fill="none">
+      <rect width="120" height="120" rx="28" fill="#1C2340"/>
+      <path d="M20 88L20 34L60 64L100 34L100 88" stroke="#2563EB" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M20 88L20 34L60 64L100 34L100 88" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/>
+      <circle cx="20" cy="34" r="6" fill="#2563EB"/><circle cx="20" cy="34" r="3" fill="#BFDBFE"/>
+      <circle cx="100" cy="34" r="6" fill="#2563EB"/><circle cx="100" cy="34" r="3" fill="#BFDBFE"/>
+      <circle cx="60" cy="64" r="7" fill="#1D4ED8"/><circle cx="60" cy="64" r="4" fill="#3B82F6"/><circle cx="60" cy="64" r="2" fill="#BFDBFE"/>
+    </svg>
+    <span class="nav-logo-text">Montalv<em>ão</em> Studio</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#portfolio">Portfólio</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#contato" class="nav-cta">Fale conosco</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-grid"></div>
+    <div class="hero-orb"></div>
+  </div>
+  <div class="hero-badge"><div class="badge-dot"></div>Automação & Inteligência Artificial</div>
+  <h1 class="hero-title">Tecnologia que trabalha<br><em>por você</em></h1>
+  <p class="hero-sub">Automatizamos o atendimento, os processos e as tarefas repetitivas do seu negócio — para você focar no que realmente importa.</p>
+  <div class="hero-btns">
+    <a href="#contato" class="btn-p">💬 Falar no WhatsApp</a>
+    <a href="#servicos" class="btn-s">Ver serviços →</a>
+  </div>
+  <div class="hero-stats">
+    <div><div class="hs-num">24<em>h</em></div><div class="hs-lbl">Atendimento automático</div></div>
+    <div><div class="hs-num">-<em>80%</em></div><div class="hs-lbl">Tarefas manuais</div></div>
+    <div><div class="hs-num">+<em>IA</em></div><div class="hs-lbl">Em cada solução</div></div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="servicos">
+  <div class="container">
+    <div class="services-hd rv">
+      <div>
+        <p class="sec-label">O que fazemos</p>
+        <h2 class="sec-title">Serviços com <em>IA</em></h2>
+      </div>
+      <p class="sec-sub">Soluções para pequenos e médios negócios que querem crescer com tecnologia.</p>
+    </div>
+    <div class="services-grid">
+      <div class="svc feat rv">
+        <div class="svc-icon">💬</div>
+        <span class="svc-tag">⭐ Destaque</span>
+        <div class="svc-title">Agente de Atendimento no WhatsApp</div>
+        <p class="svc-desc">Um assistente com IA que responde seus clientes 24 horas por dia, 7 dias por semana — mesmo quando você está atendendo, dormindo ou de folga. Ele agenda, tira dúvidas, envia preços e aciona você só quando necessário.</p>
+        <div class="svc-list">
+          <div class="svc-li">Resposta automática em segundos</div>
+          <div class="svc-li">Agendamento e confirmação automáticos</div>
+          <div class="svc-li">Lembretes para o cliente no dia anterior</div>
+          <div class="svc-li">Personalizado com os serviços e horários do seu negócio</div>
+        </div>
+      </div>
+      <div class="svc rv">
+        <div class="svc-icon">⚡</div>
+        <span class="svc-tag">Automação</span>
+        <div class="svc-title">Automação de Processos</div>
+        <p class="svc-desc">Conectamos os sistemas que você já usa e eliminamos trabalho manual — de formulários a planilhas, de e-mails a notificações automáticas.</p>
+        <div class="svc-list">
+          <div class="svc-li">Integração entre ferramentas</div>
+          <div class="svc-li">Relatórios automáticos</div>
+          <div class="svc-li">Notificações e follow-ups</div>
+        </div>
+      </div>
+      <div class="svc rv">
+        <div class="svc-icon">🤖</div>
+        <span class="svc-tag">IA Generativa</span>
+        <div class="svc-title">Conteúdo & Dados com IA</div>
+        <p class="svc-desc">Geração automática de conteúdo, análise de dados e documentos usando os modelos de IA mais avançados do mercado.</p>
+        <div class="svc-list">
+          <div class="svc-li">Posts e textos automáticos</div>
+          <div class="svc-li">Análise de dados e relatórios</div>
+          <div class="svc-li">Resumo e triagem de documentos</div>
+        </div>
+      </div>
+      <div class="svc rv">
+        <div class="svc-icon">🌐</div>
+        <span class="svc-tag">Desenvolvimento</span>
+        <div class="svc-title">Sites & Sistemas</div>
+        <p class="svc-desc">Landing pages, sistemas web e ferramentas customizadas desenvolvidas com foco em resultado e integração com IA.</p>
+        <div class="svc-list">
+          <div class="svc-li">Landing pages profissionais</div>
+          <div class="svc-li">Sistemas web sob medida</div>
+          <div class="svc-li">Integrações com APIs e IA</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFÓLIO -->
+
+  <!--
+<section id="portfolio">
+  <div class="container">
+    <div class="port-hd rv">
+      <p class="sec-label">Projetos</p>
+      <h2 class="sec-title">Portfólio</h2>
+      <p class="sec-sub">Cases reais em desenvolvimento e projetos em andamento.</p>
+    </div>
+    <div class="port-grid">
+      <div class="pc rv">
+        <div class="pc-vis pv1">🪒</div>
+        <div class="pc-body">
+          <p class="pc-tag">Agente WhatsApp</p>
+          <h3 class="pc-title">Atendimento IA — Barbearia</h3>
+          <p class="pc-desc">Agente de atendimento automático no WhatsApp para barbearia local. Agendamento, confirmação e lembretes sem intervenção humana.</p>
+          <div class="pc-status"><div class="sd build"></div>Em desenvolvimento</div>
+        </div>
+      </div>
+      <div class="pc rv">
+        <div class="pc-vis pv2">💅</div>
+        <div class="pc-body">
+          <p class="pc-tag">Automação</p>
+          <h3 class="pc-title">Atendimento IA — Salão & Manicure</h3>
+          <p class="pc-desc">Sistema completo de atendimento para salão com múltiplas profissionais — cada uma com agenda independente gerenciada pela IA.</p>
+          <div class="pc-status"><div class="sd build"></div>Em desenvolvimento</div>
+        </div>
+      </div>
+      <div class="pc rv">
+        <div class="pc-vis pv3">🚀</div>
+        <div class="pc-body">
+          <p class="pc-tag">SaaS</p>
+          <h3 class="pc-title">Plataforma — Serviços de Beleza</h3>
+          <p class="pc-desc">Produto SaaS para replicar a solução de atendimento com IA para qualquer salão ou barbearia do Brasil com setup em minutos.</p>
+          <div class="pc-status"><div class="sd plan"></div>Planejado</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+-->
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="container">
+    <div class="sobre-grid">
+      <div class="sobre-vis rv">
+        <svg width="72" height="72" viewBox="0 0 120 120" fill="none">
+          <rect width="120" height="120" rx="28" fill="#1C2340"/>
+          <path d="M20 88L20 34L60 64L100 34L100 88" stroke="#2563EB" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M20 88L20 34L60 64L100 34L100 88" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/>
+          <circle cx="20" cy="34" r="6" fill="#2563EB"/><circle cx="20" cy="34" r="3" fill="#BFDBFE"/>
+          <circle cx="100" cy="34" r="6" fill="#2563EB"/><circle cx="100" cy="34" r="3" fill="#BFDBFE"/>
+          <circle cx="60" cy="64" r="7" fill="#1D4ED8"/><circle cx="60" cy="64" r="4" fill="#3B82F6"/><circle cx="60" cy="64" r="2" fill="#BFDBFE"/>
+        </svg>
+        <div class="sobre-name">Montalv<em>ão</em></div>
+        <div class="sobre-sub-lbl">Studio</div>
+        <div class="chips">
+          <span class="chip">N8N</span><span class="chip">WhatsApp API</span>
+          <span class="chip">Claude AI</span><span class="chip">JavaScript</span>
+          <span class="chip">Automação</span><span class="chip">IA Generativa</span>
+        </div>
+      </div>
+      <div class="rv">
+        <p class="sec-label">Sobre</p>
+        <h2 class="sec-title">Tecnologia acessível para <em>negócios reais</em></h2>
+        <p class="sobre-text" style="margin-top:18px">A <strong>Montalvão Studio</strong> nasceu da crença de que pequenos negócios merecem ter acesso às mesmas ferramentas de IA que as grandes empresas — sem precisar de um time de TI ou de orçamentos enormes.</p>
+        <p class="sobre-text">Somos especializados em <strong>automação com inteligência artificial</strong>, com foco em soluções práticas que geram resultado real: mais tempo, mais clientes atendidos e menos trabalho manual.</p>
+        <div class="valores">
+          <div class="val"><div class="val-icon">🎯</div><div class="val-title">Resultado primeiro</div><div class="val-desc">Cada solução medida pelo impacto real</div></div>
+          <div class="val"><div class="val-icon">🤝</div><div class="val-title">Parceria de verdade</div><div class="val-desc">Acompanhamos de perto após a entrega</div></div>
+          <div class="val"><div class="val-icon">⚡</div><div class="val-title">Agilidade</div><div class="val-desc">Do briefing ao ar em dias, não meses</div></div>
+          <div class="val"><div class="val-icon">🔍</div><div class="val-title">Transparência</div><div class="val-desc">Você entende o que está sendo construído</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESSO -->
+<section id="processo">
+  <div class="container">
+    <div class="proc-hd rv">
+      <p class="sec-label">Como funciona</p>
+      <h2 class="sec-title">Do contato ao <em>ar</em></h2>
+      <p class="sec-sub">Um processo simples, rápido e sem surpresas.</p>
+    </div>
+    <div class="steps">
+      <div class="step rv"><div class="step-n">01</div><div class="step-title">Conversa</div><p class="step-desc">Entendemos o seu negócio e o que você quer resolver.</p></div>
+      <div class="step rv"><div class="step-n">02</div><div class="step-title">Proposta</div><p class="step-desc">Apresentamos a solução, o prazo e o investimento.</p></div>
+      <div class="step rv"><div class="step-n">03</div><div class="step-title">Desenvolvimento</div><p class="step-desc">Construímos com você acompanhando cada etapa.</p></div>
+      <div class="step rv"><div class="step-n">04</div><div class="step-title">No ar</div><p class="step-desc">Implantamos e garantimos suporte contínuo.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+  <div class="container">
+    <div class="ctc-wrap rv">
+      <p class="sec-label">Contato</p>
+      <h2 class="sec-title">Pronto para automatizar<br>seu <em>negócio</em>?</h2>
+      <p class="sec-sub">Fale com a gente — sem compromisso. Analisamos o seu caso e apresentamos a melhor solução.</p>
+      <div class="ctc-btns">
+        <a href="https://wa.me/5511995013143" class="btn-p" target="_blank">💬 Falar no WhatsApp</a>
+        <a href="mailto:thiago@montalvaostudio.com" class="btn-s">📩 Enviar e-mail</a>
+      </div>
+      <div class="ctc-cards">
+        <div class="ctc-card"><div class="ctc-icon">💬</div><div class="ctc-title">WhatsApp</div><div class="ctc-val"><a href="https://wa.me/5511995013143">Chamar agora</a></div></div>
+        <div class="ctc-card"><div class="ctc-icon">📩</div><div class="ctc-title">E-mail</div><div class="ctc-val"><a href="mailto:thiago@montalvaostudio.com">thiago@montalvaostudio.com</a></div></div>
+        <div class="ctc-card"><div class="ctc-icon">📸</div><div class="ctc-title">Instagram</div><div class="ctc-val"><a href="https://instagram.com/montalvao.studio" target="_blank">@montalvao.studio</a></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft">
+    <div class="ft-logo">Montalv<em>ão</em> Studio</div>
+    <div class="ft-links">
+      <a href="#servicos">Serviços</a>
+      <a href="#portfolio">Portfólio</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contato">Contato</a>
+    </div>
+    <div class="ft-copy">© 2025 Montalvão Studio</div>
+  </div>
+</footer>
+
+<script>
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('on'), i * 80);
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.rv').forEach(el => obs.observe(el));
+
+window.addEventListener('scroll', () => {
+  document.querySelector('.nav').style.padding = window.scrollY > 40 ? '12px 40px' : '18px 40px';
+});
+</script>
+</body>
+</html>
